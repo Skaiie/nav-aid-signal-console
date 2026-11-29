@@ -64,6 +64,16 @@
   canvas{display:block;width:100%;border-radius:8px;background:#0A1421;border:1px solid #16273A}
   .stack canvas+canvas{margin-top:8px}
   .note{font-size:11.5px;line-height:1.55;color:var(--muted);margin:10px 0 0}
+  /* bilingual layer */
+  .zh{display:block;font-size:11.5px;line-height:1.6;color:#7E93A8;margin-top:4px;letter-spacing:0;text-transform:none;font-weight:400}
+  .zh-in{color:#8CA2B9;font-size:10.5px;margin-left:6px;letter-spacing:0;text-transform:none;font-weight:400;white-space:nowrap}
+  .zh-k{display:block;color:#6F86A0;font-size:9.5px;margin-top:1px;letter-spacing:0}
+  h2 .zh{font-size:11px;margin-top:5px;color:#8CA2B9}
+  .brand-zh{font-family:var(--serif);font-size:19px;color:#C7D8E8;margin-top:6px;letter-spacing:.5px}
+  .eyebrow .zh-in{margin-left:8px}
+  .quote .zh{font-size:12.5px;margin-top:6px;color:#9DB2C8;font-family:var(--sans)}
+  .cta .zh-in{font-size:11px}
+
   .note b{color:#CFDCEA;font-weight:600}
   .mono{font-family:var(--mono)}
 
@@ -129,23 +139,24 @@
 <header>
   <div class="hwrap">
     <div class="brand">
-      <div class="eyebrow">ESP32-P4 + K230 · wearable navigation aid</div>
+      <div class="eyebrow">ESP32-P4 + K230 · wearable navigation aid<span class="zh-in">可穿戴导盲辅助设备</span></div>
       <h1>A Fourier-Analysis-Based Multimodal Navigation Aid<em>signal console</em></h1>
+      <div class="zh brand-zh">基于傅里叶分析的多模态导航辅助系统 · 信号控制台</div>
     </div>
     <div class="pills">
-      <span class="pill"><b>16</b> kHz · 16 bit</span>
-      <span class="pill">N = <b>512</b> · 31.25 Hz</span>
-      <span class="pill">frame <b>32</b> ms · hop 10 ms</span>
-      <span class="pill">20 mel · <b>13</b> MFCC</span>
-      <span class="pill"><span class="dot"></span>synthetic bench</span>
+      <span class="pill"><b>16</b> kHz · 16 位</span>
+      <span class="pill">N = <b>512</b> 点 · 频点 31.25 Hz</span>
+      <span class="pill">帧 <b>32</b> ms · 帧移 10 ms</span>
+      <span class="pill">20 组梅尔 · <b>13</b> 维倒谱</span>
+      <span class="pill"><span class="dot"></span>合成信号试台<span class="zh-in">synthetic</span></span>
     </div>
   </div>
   <nav>
-    <button data-view="speech" aria-selected="true">Speech chain</button>
-    <button data-view="vision" aria-selected="false">Vision chain</button>
-    <button data-view="budget" aria-selected="false">Budget &amp; ports</button>
+    <button data-view="speech" aria-selected="true">Speech chain<span class="zh-in">语音链路</span></button>
+    <button data-view="vision" aria-selected="false">Vision chain<span class="zh-in">视觉链路</span></button>
+    <button data-view="budget" aria-selected="false">Budget &amp; ports<span class="zh-in">预算与端口</span></button>
     <span class="spacer"></span>
-    <span class="hint">every curve below is computed in your browser from synthetic signals — method demo, not a measurement</span>
+    <span class="hint">曲线全部由浏览器实时计算 · live from synthetic signals — method demo, not a measurement</span>
   </nav>
 </header>
 
@@ -157,7 +168,7 @@
 
     <article class="card wide">
       <div class="card-head">
-        <h2>Frame analysis <small>(a) time · (b) magnitude · (c) phase — one 25 ms vowel frame</small></h2>
+        <h2>Frame analysis <small>(a) time · (b) magnitude · (c) phase — one 25 ms vowel frame</small><small class="zh">帧分析：（a）时域、（b）幅值谱、（c）相位谱 —— 单个 32 毫秒元音帧</small></h2>
         <span class="tag" id="frameTag">Hann · N = 512 · 32 ms</span>
       </div>
       <div class="stack">
@@ -166,83 +177,83 @@
         <canvas id="cv-phase" height="132" data-h="132"></canvas>
       </div>
       <div class="controls">
-        <div class="ctl"><label><span>F0 <em class="mono" style="color:var(--dim);font-style:normal">pitch</em></span><span class="v" id="v-f0">120 Hz</span></label><input id="s-f0" type="range" min="70" max="230" step="1" value="120"></div>
-        <div class="ctl"><label><span>F1 <em class="mono" style="color:var(--dim);font-style:normal">formant 1</em></span><span class="v" id="v-f1">700 Hz</span></label><input id="s-f1" type="range" min="300" max="1000" step="1" value="700"></div>
-        <div class="ctl"><label><span>F2 <em class="mono" style="color:var(--dim);font-style:normal">formant 2</em></span><span class="v" id="v-f2">1220 Hz</span></label><input id="s-f2" type="range" min="900" max="2600" step="1" value="1220"></div>
-        <div class="ctl"><label><span>SNR <em class="mono" style="color:var(--dim);font-style:normal">noise</em></span><span class="v" id="v-snr">25 dB</span></label><input id="s-snr" type="range" min="0" max="45" step="1" value="25"></div>
-        <div class="ctl"><label><span>Window</span><span class="v" id="v-win">Hann</span></label>
+        <div class="ctl"><label><span>F0 · pitch<span class="zh-k">基频</span></span><span class="v" id="v-f0">120 Hz</span></label><input id="s-f0" type="range" min="70" max="230" step="1" value="120"></div>
+        <div class="ctl"><label><span>F1 · formant 1<span class="zh-k">第一共振峰</span></span><span class="v" id="v-f1">700 Hz</span></label><input id="s-f1" type="range" min="300" max="1000" step="1" value="700"></div>
+        <div class="ctl"><label><span>F2 · formant 2<span class="zh-k">第二共振峰</span></span><span class="v" id="v-f2">1220 Hz</span></label><input id="s-f2" type="range" min="900" max="2600" step="1" value="1220"></div>
+        <div class="ctl"><label><span>SNR · noise<span class="zh-k">信噪比</span></span><span class="v" id="v-snr">25 dB</span></label><input id="s-snr" type="range" min="0" max="45" step="1" value="25"></div>
+        <div class="ctl"><label><span>Window<span class="zh-k">窗函数</span></span><span class="v" id="v-win">Hann</span></label>
           <select id="sel-win">
-            <option value="rect">Rectangular</option>
-            <option value="hann" selected>Hann</option>
-            <option value="hamming">Hamming</option>
-            <option value="blackman">Blackman</option>
+            <option value="rect">Rectangular · 矩形</option>
+            <option value="hann" selected>Hann · 汉恩</option>
+            <option value="hamming">Hamming · 海明</option>
+            <option value="blackman">Blackman · 布莱克曼</option>
           </select></div>
-        <div class="ctl"><label><span>Length N</span><span class="v" id="v-n">512</span></label>
+        <div class="ctl"><label><span>Length N<span class="zh-k">帧长</span></span><span class="v" id="v-n">512</span></label>
           <select id="sel-n"><option>256</option><option selected>512</option><option>1024</option></select></div>
       </div>
-      <p class="note">Reading: <b>frame length sets resolution</b> — at N = 512 the bin is 31.25 Hz, so the F1–F2 valley survives; at N = 256 it fills in. Phase is wrapped into (−π, π]: only its <b>slope</b> across frames carries delay.</p>
+      <p class="note">Reading: <b>frame length sets resolution</b> — at N = 512 the bin is 31.25 Hz, so the F1–F2 valley survives; at N = 256 it fills in. Phase is wrapped into (−π, π]: only its <b>slope</b> across frames carries delay.<span class="zh">读法：<b>帧长决定频率分辨率</b> —— N = 512 时频点为 31.25 Hz，F1–F2 之间的谷仍能分辨；换成 N = 256 这个谷就被抹平。相位被折叠到 (−π, π]，只有它跨帧的<b>斜率</b>才携带延迟信息。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Window trade-off <small>main lobe vs leakage</small></h2><span class="tag" id="winTag">Hann</span></div>
+      <div class="card-head"><h2>Window trade-off <small>main lobe vs leakage</small><small class="zh">窗函数权衡：主瓣宽度与泄漏</small></h2><span class="tag" id="winTag">Hann</span></div>
       <div class="chips" id="winChips">
-        <button class="chip" data-win="rect" aria-pressed="false">Rect</button>
-        <button class="chip" data-win="hann" aria-pressed="true">Hann</button>
-        <button class="chip" data-win="hamming" aria-pressed="false">Hamming</button>
-        <button class="chip" data-win="blackman" aria-pressed="false">Blackman</button>
+        <button class="chip" data-win="rect" aria-pressed="false">Rect<span class="zh-in">矩形</span></button>
+        <button class="chip" data-win="hann" aria-pressed="true">Hann<span class="zh-in">汉恩</span></button>
+        <button class="chip" data-win="hamming" aria-pressed="false">Hamming<span class="zh-in">海明</span></button>
+        <button class="chip" data-win="blackman" aria-pressed="false">Blackman<span class="zh-in">布莱克曼</span></button>
       </div>
       <canvas id="cv-win" height="104" data-h="104"></canvas>
       <canvas id="cv-leak" height="150" data-h="150" style="margin-top:8px"></canvas>
       <table class="mini" style="margin-top:10px">
-        <thead><tr><th>window</th><th style="text-align:right">main lobe</th><th style="text-align:right">sidelobe</th></tr></thead>
+        <thead><tr><th>window<span class="zh-in">窗</span></th><th style="text-align:right">main lobe<span class="zh-in">主瓣</span></th><th style="text-align:right">sidelobe<span class="zh-in">旁瓣</span></th></tr></thead>
         <tbody id="winTable"></tbody>
       </table>
-      <p class="note">Computed here from the window's own 512-point spectrum; the deck's Table 3 quotes the same ballpark (4 bins / −31 dB for Hann).</p>
+      <p class="note">Computed here from the window's own 512-point spectrum; the deck's Table 3 quotes the same ballpark (4 bins / −31 dB for Hann).<span class="zh">这里由窗自身 512 点频谱实时算出；PPT 第 3 张表给出的量级一致（汉恩窗 4 个频点 / −31 dB）。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Mel filter bank <small>20 triangles · 300–3400 Hz · equal mel spacing</small></h2><span class="tag">20 ch</span></div>
+      <div class="card-head"><h2>Mel filter bank <small>20 triangles · 300–3400 Hz · equal mel spacing</small><small class="zh">梅尔滤波器组：20 个三角、300–3400 Hz、按梅尔刻度等距</small></h2><span class="tag">20 ch</span></div>
       <canvas id="cv-mel" height="164" data-h="164"></canvas>
       <canvas id="cv-melE" height="96" data-h="96" style="margin-top:8px"></canvas>
-      <p class="note">Low triangles are narrow (first band ≈ 69 Hz), high ones wide (last ≈ 266 Hz): equal <b>perceived</b> steps, not equal Hz steps.</p>
+      <p class="note">Low triangles are narrow (first band ≈ 69 Hz), high ones wide (last ≈ 266 Hz): equal <b>perceived</b> steps, not equal Hz steps.<span class="zh">低频三角很窄（首个带宽约 69 Hz），高频三角很宽（末个约 266 Hz）：这是按<b>听觉感知</b>等距，而不是按赫兹等距。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>MFCC <small>DCT-II over 20 log-mel energies</small></h2><span class="tag">13 dims</span></div>
+      <div class="card-head"><h2>MFCC <small>DCT-II over 20 log-mel energies</small><small class="zh">梅尔倒谱系数：对 20 个对数梅尔能量做 DCT-II</small></h2><span class="tag">13 dims</span></div>
       <canvas id="cv-mfcc" height="140" data-h="140"></canvas>
       <div class="kv" style="margin-top:10px">
-        <span class="k">c1–c12</span><span class="v">used as features</span>
-        <span class="k">c0</span><span class="v">dropped (loudness only)</span>
-        <span class="k">estimate</span><span class="v" id="mfccCost">0.9 ms</span>
+        <span class="k">c1–c12<span class="zh-k">第 1–12 维</span></span><span class="v">作为特征</span>
+        <span class="k">c0<span class="zh-k">第 0 维</span></span><span class="v">dropped · 丢弃（只含音量）</span>
+        <span class="k">estimate<span class="zh-k">耗时估计</span></span><span class="v" id="mfccCost">0.9 ms</span>
       </div>
-      <p class="note">DCT decorrelates the 20 bands; keeping 13 numbers instead of 20 cuts the classifier input without losing the vowel identity.</p>
+      <p class="note">DCT decorrelates the 20 bands; keeping 13 numbers instead of 20 cuts the classifier input without losing the vowel identity.<span class="zh">DCT 把 20 个带解相关；只保留 13 个数而不是 20 个，分类器输入变小但仍能区分元音。</span></p>
     </article>
 
     <article class="card wide">
-      <div class="card-head"><h2>Pipeline budget <small>one utterance, design values</small></h2><span class="tag warm">ceiling 60 ms</span></div>
-      <canvas id="cv-budget" height="126" data-h="126"></canvas>
+      <div class="card-head"><h2>Pipeline budget <small>one utterance, design values</small><small class="zh">整句处理预算：一句话的各级耗时（设计值）</small></h2><span class="tag warm">ceiling 60 ms</span></div>
+      <canvas id="cv-budget" height="88" data-h="88"></canvas>
       <div class="legend" id="budgetLegend"></div>
-      <p class="note">Capture, AFE and FFT run inside the 32 ms frame tick; the serial part is <b>recognise + synthesis = 35 ms</b>, still under the 60 ms ceiling. Figures are budgets, not bench results.</p>
+      <p class="note">Capture, AFE and FFT run inside the 32 ms frame tick; the serial part is <b>recognise + synthesis = 35 ms</b>, still under the 60 ms ceiling. Figures are budgets, not bench results.<span class="zh">采集、前端与 FFT 都在 32 ms 帧节拍内完成；真正串行的是<b>识别 + 合成 = 35 ms</b>，仍在 60 ms 上限之内。这些是预算值，不是实测。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Decision <small>rejection gate, then speech</small></h2><span class="tag" id="gateTag">conf 0.86</span></div>
+      <div class="card-head"><h2>Decision <small>rejection gate, then speech</small><small class="zh">决策：先过拒绝门限，再合成语音</small></h2><span class="tag" id="gateTag">conf 0.86</span></div>
       <div class="decision" style="grid-template-columns:1fr">
         <div class="bars">
-          <div><small>confidence · accept ≥ 0.82</small><div class="bar"><i id="barConf" style="width:86%"></i></div></div>
-          <div><small>reject band 0.60–0.82 → ask again</small><div class="bar"><i id="barBand" style="width:22%;background:#8A6A1E"></i></div></div>
+          <div><small>confidence · accept ≥ 0.82<span class="zh-in">置信度 · 接受门限 0.82</span></small><div class="bar"><i id="barConf" style="width:86%"></i></div></div>
+          <div><small>reject band 0.60–0.82 → ask again<span class="zh-in">拒绝带 0.60–0.82 → 反问确认</span></small><div class="bar"><i id="barBand" style="width:22%;background:#8A6A1E"></i></div></div>
         </div>
       </div>
-      <div class="verdict" style="margin-top:12px">intent <span id="intent">turn-left</span> · slot <span id="slot">left</span></div>
+      <div class="verdict" style="margin-top:12px">intent 意图 <span id="intent">turn-left</span> · slot 槽位 <span id="slot">left</span></div>
       <div class="quote" id="sentence">“Obstacle 1.5 m ahead on the left — half a step right.”</div>
       <div class="kv" style="margin-top:10px">
-        <span class="k">queue priority</span><span class="v">P0 avoidance</span>
-        <span class="k">synthesis</span><span class="v">local TTS, 120 phrases</span>
-        <span class="k">round trip</span><span class="v">0 ms (no cloud)</span>
+        <span class="k">queue priority<span class="zh-k">播报优先级</span></span><span class="v">P0 · 避障</span>
+        <span class="k">synthesis<span class="zh-k">合成方式</span></span><span class="v">local TTS · 本地合成，120 句</span>
+        <span class="k">round trip<span class="zh-k">往返时延</span></span><span class="v">0 ms · 不走云端</span>
       </div>
       <div class="chips" style="margin-top:12px">
-        <button class="chip" id="btnSpeak">re-run recognition</button>
-        <button class="chip" id="btnNoise">drop to SNR 5 dB</button>
+        <button class="chip" id="btnSpeak">re-run recognition<span class="zh-in">重跑识别</span></button>
+        <button class="chip" id="btnNoise">drop to SNR 5 dB<span class="zh-in">降到 5 dB 信噪比</span></button>
       </div>
     </article>
   </div>
@@ -252,58 +263,58 @@
 <section class="view" id="vision">
   <div class="grid">
     <article class="card wide">
-      <div class="card-head"><h2>Corridor frame &amp; two heads <small>paving mask + 15 obstacle classes</small></h2><span class="tag">K230 NPU</span></div>
+      <div class="card-head"><h2>Corridor frame &amp; two heads <small>paving mask + 15 obstacle classes</small><small class="zh">走廊画面与双检测头：盲道实例分割 + 15 类障碍物</small></h2><span class="tag">K230 NPU</span></div>
       <canvas id="cv-scene" height="352" data-h="352"></canvas>
       <canvas id="cv-offset" height="96" data-h="96" style="margin-top:10px"></canvas>
-      <p class="note">Teal hatch = tactile-paving instance mask; boxes = obstacle head. Only offset, class, bearing and risk level leave the chip — never pixels.</p>
+      <p class="note">Teal hatch = tactile-paving instance mask; boxes = obstacle head. Only offset, class, bearing and risk level leave the chip — never pixels.<span class="zh">青色斜线填充是盲道实例掩膜，方框来自障碍物检测头。离开芯片的只有偏移量、类别、方位和风险等级 —— 从不传原始像素。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>2-D magnitude spectrum <small>log-compressed, fftshift-ed</small></h2><span class="tag" id="specTag">64 × 64</span></div>
+      <div class="card-head"><h2>2-D magnitude spectrum <small>log-compressed, fftshift-ed</small><small class="zh">二维幅值谱：对数压缩、已移频</small></h2><span class="tag" id="specTag">64 × 64</span></div>
       <canvas id="cv-spec" height="300" data-h="300"></canvas>
       <canvas id="cv-small" height="150" data-h="150" style="margin-top:10px"></canvas>
-      <p class="note">Bright vertical ridge = structure repeated along rows (the paving stripes); the low-frequency blob is the corridor's slow brightness gradient.</p>
+      <p class="note">Bright vertical ridge = structure repeated along rows (the paving stripes); the low-frequency blob is the corridor's slow brightness gradient.<span class="zh">竖直亮脊对应沿行方向重复的结构（盲道条纹）；中间的低频团块是走廊整体的亮度渐变。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Head outputs <small>after NMS, IoU 0.45</small></h2><span class="tag">4 kept</span></div>
+      <div class="card-head"><h2>Head outputs <small>after NMS, IoU 0.45</small><small class="zh">检测头输出：非极大值抑制后（IoU 0.45）</small></h2><span class="tag">4 kept</span></div>
       <table>
-        <thead><tr><th>class</th><th style="text-align:right">conf</th><th style="text-align:right">bearing</th></tr></thead>
+        <thead><tr><th>class<span class="zh-in">类别</span></th><th style="text-align:right">conf<span class="zh-in">置信度</span></th><th style="text-align:right">bearing<span class="zh-in">方位</span></th></tr></thead>
         <tbody id="detTable"></tbody>
       </table>
       <div class="kv" style="margin-top:12px">
-        <span class="k">paving mask</span><span class="v">stable 3 / 3 frames</span>
-        <span class="k">offset</span><span class="v" id="kvOffset">+18 % right</span>
+        <span class="k">paving mask<span class="zh-k">盲道掩膜</span></span><span class="v">stable 3 / 3 frames · 连续 3 帧稳定</span>
+        <span class="k">offset<span class="zh-k">偏移量</span></span><span class="v" id="kvOffset">+18 % right</span>
       </div>
       <table style="margin-top:12px">
-        <thead><tr><th>stage</th><th style="text-align:right">ms</th><th>stage</th><th style="text-align:right">ms</th></tr></thead>
+        <thead><tr><th>stage<span class="zh-in">阶段</span></th><th style="text-align:right">ms</th><th>stage<span class="zh-in">阶段</span></th><th style="text-align:right">ms</th></tr></thead>
         <tbody>
-          <tr><td>capture</td><td class="num">8</td><td>NMS</td><td class="num">5</td></tr>
-          <tr><td>resize</td><td class="num">3</td><td>post</td><td class="num">3</td></tr>
-          <tr><td>NPU (2 heads)</td><td class="num">12</td><td>margin</td><td class="num">2</td></tr>
-          <tr class="hl"><td>total</td><td class="num">33</td><td>budget</td><td class="num">40</td></tr>
+          <tr><td>capture 采集</td><td class="num">8</td><td>NMS 抑制</td><td class="num">5</td></tr>
+          <tr><td>resize 缩放</td><td class="num">3</td><td>post 后处理</td><td class="num">3</td></tr>
+          <tr><td>NPU (2 heads) 双头</td><td class="num">12</td><td>margin 余量</td><td class="num">2</td></tr>
+          <tr class="hl"><td>total 合计</td><td class="num">33</td><td>budget 预算</td><td class="num">40</td></tr>
         </tbody>
       </table>
-      <p class="note">15 classes exist; the four above are what this frame actually kept after NMS.</p>
+      <p class="note">15 classes exist; the four above are what this frame actually kept after NMS.<span class="zh">模型共 15 类；上表这一帧经非极大值抑制后实际保留了 4 个目标。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Fusion <small>three exclusive levels, C &gt; B &gt; A</small></h2><span class="tag warm" id="lvlTag">B · shift</span></div>
+      <div class="card-head"><h2>Fusion <small>three exclusive levels, C &gt; B &gt; A</small><small class="zh">融合：三档互斥，优先级 C &gt; B &gt; A</small></h2><span class="tag warm" id="lvlTag">A · straight</span></div>
       <div class="controls" style="grid-template-columns:1fr;margin-top:0">
-        <div class="ctl"><label><span>paving offset</span><span class="v" id="v-off">18 %</span></label><input id="s-off" type="range" min="-60" max="60" step="1" value="18"></div>
-        <div class="ctl"><label><span>nearest obstacle</span><span class="v" id="v-dist">3.2 m</span></label><input id="s-dist" type="range" min="0.4" max="6" step="0.1" value="3.2"></div>
+        <div class="ctl"><label><span>paving offset<span class="zh-k">盲道偏移</span></span><span class="v" id="v-off">18 %</span></label><input id="s-off" type="range" min="-60" max="60" step="1" value="18"></div>
+        <div class="ctl"><label><span>nearest obstacle<span class="zh-k">最近障碍距离</span></span><span class="v" id="v-dist">3.2 m</span></label><input id="s-dist" type="range" min="0.4" max="6" step="0.1" value="3.2"></div>
       </div>
-      <div class="verdict" style="margin-top:14px">level <span id="lvl">B</span> · priority <span id="prio">B &gt; A</span></div>
-      <div class="quote" id="visionSentence">“Path drifts right — half a step left, back onto the stripe.”</div>
+      <div class="verdict" style="margin-top:14px">level 档位 <span id="lvl">A</span> · priority 优先级 <span id="prio">A (base)</span></div>
+      <div class="quote" id="visionSentence">“Path clear for 3.2 m — keep straight.”</div>
       <table style="margin-top:10px">
-        <thead><tr><th>rule</th><th>condition</th><th style="text-align:right">output</th></tr></thead>
+        <thead><tr><th>rule<span class="zh-in">规则</span></th><th>condition<span class="zh-in">条件</span></th><th style="text-align:right">output<span class="zh-in">输出</span></th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>mask stable, clear 2 m</td><td class="num">go straight</td></tr>
-          <tr><td>B</td><td>|offset| &gt; 25 % width</td><td class="num">shift</td></tr>
-          <tr><td>C</td><td>dist &lt; 1.2 m or person &gt; 0.6</td><td class="num">stop</td></tr>
+          <tr><td>A</td><td>mask stable · 掩膜稳定、2 m 内清空</td><td class="num">go straight 直行</td></tr>
+          <tr><td>B</td><td>|offset| &gt; 25 % · 偏移超四分之一画面宽</td><td class="num">shift 平移</td></tr>
+          <tr><td>C</td><td>dist &lt; 1.2 m · 距障碍不足 1.2 米</td><td class="num">stop 停止</td></tr>
         </tbody>
       </table>
-      <p class="note">Level may change at most once per 500 ms, otherwise speech interrupts itself.</p>
+      <p class="note">Level may change at most once per 500 ms, otherwise speech interrupts itself.<span class="zh">档位每 500 ms 最多切换一次，否则语音播报会互相打断。</span></p>
     </article>
   </div>
 </section>
@@ -312,66 +323,66 @@
 <section class="view" id="budget">
   <div class="grid">
     <article class="card wide">
-      <div class="card-head"><h2>Port map <small>signals as contracts</small></h2><span class="tag">module · bus · constraint</span></div>
+      <div class="card-head"><h2>Port map <small>signals as contracts</small><small class="zh">端口地图：把每条信号当成一份契约</small></h2><span class="tag">module · bus · constraint</span></div>
       <table>
-        <thead><tr><th>module</th><th>role</th><th>bus</th><th>key parameters</th></tr></thead>
+        <thead><tr><th>module<span class="zh-in">模块</span></th><th>role<span class="zh-in">职责</span></th><th>bus<span class="zh-in">总线</span></th><th>key parameters<span class="zh-in">关键参数</span></th></tr></thead>
         <tbody>
-          <tr class="hl"><td>ESP32-P4</td><td>host · speech · fusion</td><td>I²S ×1, UART ×2, MQTT/WiFi</td><td>dual RISC-V + LP core; I²S &gt; UART &gt; net</td></tr>
-          <tr><td>K230</td><td>vision · two heads</td><td>camera port, UART, frame buffer</td><td>NPU; returns offset/class/bearing/risk</td></tr>
-          <tr><td>ESP32-S3</td><td>ranging · alarms</td><td>UART→P4, GPIO, I²C</td><td>fast range, 3-frame debounce</td></tr>
-          <tr><td>ESP32-C3</td><td>wristband · SOS</td><td>WiFi/UDP 1234–1236</td><td>1 s heartbeat; 3 misses → local alarm</td></tr>
-          <tr><td>PCM5102</td><td>TTS to analogue</td><td>I²S BCLK 20 / LRCK 21 / DIN 32</td><td>16 bit; separate analogue supply</td></tr>
-          <tr><td>LD2410B / MPU6050</td><td>near radar · tilt</td><td>UART · I²C</td><td>24 GHz; IMU feeds paving offset</td></tr>
+          <tr class="hl"><td>ESP32-P4</td><td>host · speech · fusion<br><span class="zh-k">主控 · 语音 · 融合</span></td><td>I²S ×1, UART ×2, MQTT/WiFi</td><td>dual RISC-V + LP core; I²S &gt; UART &gt; net<br><span class="zh-k">双核 RISC-V + 低功耗核；优先级 I²S &gt; UART &gt; 网络</span></td></tr>
+          <tr><td>K230</td><td>vision · two heads<br><span class="zh-k">视觉 · 双检测头</span></td><td>camera port, UART, frame buffer<br><span class="zh-k">摄像头口、UART、帧缓存</span></td><td>NPU; returns offset/class/bearing/risk<br><span class="zh-k">NPU；只回传偏移、类别、方位、风险</span></td></tr>
+          <tr><td>ESP32-S3</td><td>ranging · alarms<br><span class="zh-k">测距 · 告警</span></td><td>UART→P4, GPIO, I²C</td><td>fast range, 3-frame debounce<br><span class="zh-k">快速测距，3 帧防抖</span></td></tr>
+          <tr><td>ESP32-C3</td><td>wristband · SOS<br><span class="zh-k">腕带 · 一键呼救</span></td><td>WiFi/UDP 1234–1236</td><td>1 s heartbeat; 3 misses → local alarm<br><span class="zh-k">1 秒心跳；丢 3 次判本地告警</span></td></tr>
+          <tr><td>PCM5102</td><td>TTS to analogue<br><span class="zh-k">语音转模拟输出</span></td><td>I²S BCLK 20 / LRCK 21 / DIN 32</td><td>16 bit; separate analogue supply<br><span class="zh-k">16 位；模拟部分独立供电</span></td></tr>
+          <tr><td>LD2410B / MPU6050</td><td>near radar · tilt<br><span class="zh-k">近距雷达 · 倾角</span></td><td>UART · I²C</td><td>24 GHz; IMU feeds paving offset<br><span class="zh-k">24 GHz；IMU 参与盲道偏移修正</span></td></tr>
         </tbody>
       </table>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Design budgets <small>fixed before part selection</small></h2><span class="tag warm">not measured</span></div>
+      <div class="card-head"><h2>Design budgets <small>fixed before part selection</small><small class="zh">设计预算：在选型之前就定死</small></h2><span class="tag warm">not measured</span></div>
       <div class="kv">
-        <span class="k">sample rate</span><span class="v">16 kHz · 16 bit mono</span>
-        <span class="k">frame / hop</span><span class="v">512 / 160 samples</span>
-        <span class="k">bin</span><span class="v">31.25 Hz</span>
-        <span class="k">mel channels</span><span class="v">20 (300–3400 Hz)</span>
-        <span class="k">cepstrum</span><span class="v">13 (c1–c12 + c0 dropped)</span>
-        <span class="k">frame inference</span><span class="v">33 ms</span>
-        <span class="k">utterance</span><span class="v">31 ms typical / 60 ms ceiling</span>
+        <span class="k">sample rate<span class="zh-k">采样率</span></span><span class="v">16 kHz · 16 bit 单声道</span>
+        <span class="k">frame / hop<span class="zh-k">帧长 / 帧移</span></span><span class="v">512 / 160 点</span>
+        <span class="k">bin<span class="zh-k">频点间隔</span></span><span class="v">31.25 Hz</span>
+        <span class="k">mel channels<span class="zh-k">梅尔通道</span></span><span class="v">20（300–3400 Hz）</span>
+        <span class="k">cepstrum<span class="zh-k">倒谱维数</span></span><span class="v">13（c1–c12，弃 c0）</span>
+        <span class="k">frame inference<span class="zh-k">单帧推理</span></span><span class="v">33 ms</span>
+        <span class="k">utterance<span class="zh-k">整句时延</span></span><span class="v">典型 31 ms / 上限 60 ms</span>
         <span class="k">NMS</span><span class="v">IoU 0.45 · conf 0.25</span>
       </div>
-      <p class="note">These are the numbers the firmware is built against. Section 6 of the deck keeps a separate table of measured status, mostly <b>pending</b> — never mix the two.</p>
+      <p class="note">These are the numbers the firmware is built against. Section 6 of the deck keeps a separate table of measured status, mostly <b>pending</b> — never mix the two.<span class="zh">固件就是按这些数字写的。PPT 第 6 节另有一张“实测状态”表，多数仍是<b>待测</b> —— 两套数字绝不能混用。</span></p>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>Two failure drills <small>what degrades, what survives</small></h2><span class="tag">offline first</span></div>
+      <div class="card-head"><h2>Two failure drills <small>what degrades, what survives</small><small class="zh">两个失效演练：什么会退化、什么还能活</small></h2><span class="tag">offline first</span></div>
       <div class="kv">
-        <span class="k">WiFi lost</span><span class="v">speech + avoidance keep running</span>
-        <span class="k">K230 timeout</span><span class="v">fall back to ranging, 5 fps</span>
-        <span class="k">low light &lt; 5 lux</span><span class="v">fill light, exposure 1/30 s</span>
-        <span class="k">wind / rain</span><span class="v">high-pass to 100 Hz, mask confidence −0.1</span>
+        <span class="k">WiFi lost<span class="zh-k">断网</span></span><span class="v">语音与避障继续运行<br><span class="zh-k">speech + avoidance keep running</span></span>
+        <span class="k">K230 timeout<span class="zh-k">视觉超时</span></span><span class="v">退回测距 5 fps<br><span class="zh-k">fall back to ranging</span></span>
+        <span class="k">low light<span class="zh-k">弱光 &lt; 5 lux</span></span><span class="v">补光 · 曝光 1/30 s<br><span class="zh-k">fill light</span></span>
+        <span class="k">wind / rain<span class="zh-k">风雨</span></span><span class="v">高通 100 Hz · 掩膜置信 −0.1<br><span class="zh-k">high-pass + confidence penalty</span></span>
       </div>
-      <p class="note" style="margin-top:14px">Every fallback keeps the user moving at cane speed: one wrong step is worse than one missed sentence.</p>
+      <p class="note" style="margin-top:14px">Every fallback keeps the user moving at cane speed: one wrong step is worse than one missed sentence.<span class="zh">所有兜底都以“盲杖速度还能走”为标准：走错一步，比少说一句话严重得多。</span></p>
       <div class="chips" style="margin-top:10px">
-        <button class="chip" data-go="speech">back to speech</button>
-        <button class="chip" data-go="vision">back to vision</button>
+        <button class="chip" data-go="speech">back to speech<span class="zh-in">回语音</span></button>
+        <button class="chip" data-go="vision">back to vision<span class="zh-in">回视觉</span></button>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-head"><h2>What this console does not claim <small>honesty clause</small></h2><span class="tag">read first</span></div>
+      <div class="card-head"><h2>What this console does not claim <small>honesty clause</small><small class="zh">这个控制台不主张什么：诚实条款</small></h2><span class="tag">read first</span></div>
       <div class="kv">
-        <span class="k">signals</span><span class="v">synthesised, not recorded</span>
-        <span class="k">spectra</span><span class="v">computed live in this page</span>
-        <span class="k">timings</span><span class="v">design budgets</span>
-        <span class="k">accuracy</span><span class="v">no field trial yet</span>
+        <span class="k">signals<span class="zh-k">信号来源</span></span><span class="v">合成，非实录 · synthesised</span>
+        <span class="k">spectra<span class="zh-k">谱</span></span><span class="v">本页实时计算</span>
+        <span class="k">timings<span class="zh-k">耗时</span></span><span class="v">设计预算</span>
+        <span class="k">accuracy<span class="zh-k">精度</span></span><span class="v">尚无实地测试</span>
       </div>
-      <p class="note">The purpose is to make the <b>method</b> legible: why N = 512, why Hann, why 20 mel bands, why c1–c12, why three fusion levels. Bench numbers belong in the report, not here.</p>
-      <p class="note">Move the sliders: the formants move, the MFCC bars change, the F1–F2 valley fills in at N = 256, and the fusion level flips at 25 % offset or 1.2 m.</p>
+      <p class="note">The purpose is to make the <b>method</b> legible: why N = 512, why Hann, why 20 mel bands, why c1–c12, why three fusion levels. Bench numbers belong in the report, not here.<span class="zh">目的是让<b>方法</b>可读：为什么取 N = 512、为什么用汉恩窗、为什么是 20 组梅尔、为什么只留 c1–c12、为什么分三档融合。实测数据属于报告，不属于这里。</span></p>
+      <p class="note">Move the sliders: the formants move, the MFCC bars change, the F1–F2 valley fills in at N = 256, and the fusion level flips at 25 % offset or 1.2 m.<span class="zh">拖动滑块试试：共振峰会移动，倒谱柱会变，N = 256 时 F1–F2 之间的谷被填平，偏移超过 25 % 或距离低于 1.2 m 时融合档位会跳变。</span></p>
     </article>
 
     <article class="card full">
-      <div class="card-head"><h2>Signal chain end to end <small>two lanes, one decision, one voice</small></h2><span class="tag">2 lanes → fusion</span></div>
+      <div class="card-head"><h2>Signal chain end to end <small>two lanes, one decision, one voice</small><small class="zh">端到端信号链：两条链路、一个决策、一路语音</small></h2><span class="tag">2 lanes → fusion</span></div>
       <canvas id="cv-chain" height="230" data-h="230"></canvas>
-      <p class="note">Speech lane decides <b>what was said</b>; vision lane decides <b>what is ahead</b>. Both meet in one fusion rule, and only the fusion output is allowed to speak — that is what keeps the two modalities from talking over each other.</p>
+      <p class="note">Speech lane decides <b>what was said</b>; vision lane decides <b>what is ahead</b>. Both meet in one fusion rule, and only the fusion output is allowed to speak — that is what keeps the two modalities from talking over each other.<span class="zh">语音链路判断<b>说了什么</b>，视觉链路判断<b>前面有什么</b>；两者在同一条融合规则里汇合，且只有融合结果有权发声 —— 这是两种模态不会“抢话”的原因。</span></p>
     </article>
   </div>
 </section>
@@ -379,8 +390,8 @@
 </main>
 
 <div class="foot">
-  <span>NAV-AID · signal console · all curves computed locally from synthetic signals</span>
-  <span id="footClock">bench · design budgets, not field data</span>
+  <span>NAV-AID · signal console · 所有曲线由合成信号实时计算<span style="color:#3E5670"> · all curves computed locally</span></span>
+  <span id="footClock">bench · 设计预算，非实测数据</span>
 </div>
 
 <script>
@@ -604,7 +615,7 @@ function drawWave(){
   ctx.stroke();
   axisText(ctx,'+1',g.l-8,g.t+6,'right'); axisText(ctx,'0',g.l-8,g.t+phh/2,'right'); axisText(ctx,'−1',g.l-8,h-g.b-2,'right');
   axisText(ctx,'0',g.l,h-8,'center'); axisText(ctx,ms.toFixed(0)+' ms',w-g.r,h-8,'right');
-  axisText(ctx,'(a) waveform x(t) · 32 ms',g.l+2,12,'left',C.white);
+  axisText(ctx,'(a) 波形 x(t) · 32 ms',g.l+2,12,'left',C.white);
 }
 
 function drawMag(){
@@ -636,8 +647,8 @@ function drawMag(){
 
   [0,1,2,3,4].forEach(f=>axisText(ctx, f?f+'k':'0', g.l+pw*f/fMax, h-8,'center'));
   axisText(ctx,'0 dB',g.l-10,g.t+8,'right'); axisText(ctx,'−60',g.l-10,h-g.b-2,'right');
-  axisText(ctx,'(b) magnitude |X(f)| · dB · 0–4 kHz',g.l+2,12,'left',C.white);
-  axisText(ctx,'bin width '+(FS/state.N).toFixed(2)+' Hz',w-g.r,h-8,'right');
+  axisText(ctx,'(b) 幅值谱 |X(f)| · dB · 0–4 kHz',g.l+2,12,'left',C.white);
+  axisText(ctx,'频点间隔 '+(FS/state.N).toFixed(2)+' Hz',w-g.r,h-8,'right');
 }
 
 function drawPhase(){
@@ -655,7 +666,7 @@ function drawPhase(){
   ctx.stroke();
   axisText(ctx,'+π',g.l-8,g.t+6,'right'); axisText(ctx,'0',g.l-8,g.t+phh/2,'right'); axisText(ctx,'−π',g.l-8,h-g.b-2,'right');
   axisText(ctx,'0',g.l,h-8,'center'); axisText(ctx,'4 kHz',w-g.r,h-8,'right');
-  axisText(ctx,'(c) phase ∠X(f) · wrapped to (−π, π]',g.l+2,12,'left',C.white);
+  axisText(ctx,'(c) 相位谱 ∠X(f) · 折叠到 (−π, π]',g.l+2,12,'left',C.white);
 }
 
 function drawMel(){
@@ -697,8 +708,8 @@ function drawMel(){
     const label = f>=1000 ? (f/1000)+'k' : ''+f;
     axisText(ctx, label, x, h-9, i===0?'left':(i===3?'right':'center'));
   });
-  axisText(ctx,'20 triangles',g.l+2,12,'left',C.white);
-  axisText(ctx,'spectrum → mel axis',w-g.r,12,'right',C.text);
+  axisText(ctx,'20 个三角滤波器',g.l+2,12,'left',C.white);
+  axisText(ctx,'频谱 → 梅尔轴',w-g.r,12,'right',C.text);
 }
 
 function drawMelE(){
@@ -713,8 +724,8 @@ function drawMelE(){
     ctx.fillStyle = i%2 ? '#1F6E66' : '#14B8A6';
     ctx.fillRect(x, h-g.b-bh, bw-4, bh);
   });
-  axisText(ctx,'log-mel energy · 20 ch',g.l+2,12,'left',C.white);
-  axisText(ctx,'low',g.l,h-6,'center'); axisText(ctx,'high (mel)',w-g.r,h-6,'right');
+  axisText(ctx,'对数梅尔能量 · 20 通道',g.l+2,12,'left',C.white);
+  axisText(ctx,'低',g.l,h-6,'center'); axisText(ctx,'高（梅尔）',w-g.r,h-6,'right');
 }
 
 function drawMfcc(){
@@ -731,12 +742,13 @@ function drawMfcc(){
     ctx.fillRect(x, rel>=0 ? mid-bh : mid, bw*0.5, bh);
   });
   ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(g.l,mid); ctx.lineTo(w-g.r,mid); ctx.stroke();
-  axisText(ctx,'c1 (clipped)',g.l+1,h-7,'left'); axisText(ctx,'c13',w-g.r,h-7,'right');
-  axisText(ctx,'cepstral coefficients · c2–c13 on own scale',g.l+2,12,'left',C.white);
+  axisText(ctx,'c1（截断）',g.l+1,h-7,'left'); axisText(ctx,'c13',w-g.r,h-7,'right');
+  axisText(ctx,'倒谱系数 · c2–c13 按各自量程',g.l+2,12,'left',C.white);
 }
 
 /* ---- window comparison ---- */
-const WINFO = {rect:['Rect','#6B7280'], hann:['Hann','#14B8A6'], hamming:['Hamming','#F5B841'], blackman:['Blackman','#F97316']};
+const WINFO = {rect:['Rect','#6B7280','矩形窗'], hann:['Hann','#14B8A6','汉恩窗'],
+               hamming:['Hamming','#F5B841','海明窗'], blackman:['Blackman','#F97316','布莱克曼窗']};
 
 function windowStats(type){
   const n = 512, P = 16, m = n*P;
@@ -766,7 +778,7 @@ function drawWin(){
     i?ctx.lineTo(x,y):ctx.moveTo(x,y);
   }
   ctx.stroke();
-  axisText(ctx, WINFO[state.win][0]+' window · 512 taps', g.l+2, 12, 'left', C.white);
+  axisText(ctx, WINFO[state.win][2]+' · 512 点', g.l+2, 12, 'left', C.white);
   axisText(ctx,'0',g.l,h-7,'center'); axisText(ctx,'32 ms',w-g.r,h-7,'right');
 }
 
@@ -792,7 +804,7 @@ function drawLeak(){
   axisText(ctx,'sidelobe '+st.sideDb.toFixed(0)+' dB', w-g.r-2, yS-7,'right','#F5B841');
   axisText(ctx,'0 dB',g.l-8,g.t+6,'right'); axisText(ctx,'−80',g.l-8,h-g.b-8,'right');
   axisText(ctx,'0',g.l,h-8,'center'); axisText(ctx,'560 Hz',w-g.r,h-8,'right');
-  axisText(ctx,'leakage |W(f)| · dB',g.l+2,12,'left',C.white);
+  axisText(ctx,'泄漏 |W(f)| · dB',g.l+2,12,'left',C.white);
 }
 
 function renderWinTable(){
@@ -801,30 +813,30 @@ function renderWinTable(){
     const st = windowStats(k);
     const hz = st.mainBins*FS/512;
     return `<tr class="${k===state.win?'hl':''}">
-      <td>${WINFO[k][0]}</td>
-      <td class="num">${st.mainBins.toFixed(1)} bins · ${hz.toFixed(0)} Hz</td>
+      <td>${WINFO[k][0]}<span class="zh-in">${WINFO[k][2]}</span></td>
+      <td class="num">${st.mainBins.toFixed(1)} 频点 · ${hz.toFixed(0)} Hz</td>
       <td class="num">${st.sideDb.toFixed(1)} dB</td></tr>`;
   }).join('');
-  $('winTag').textContent = WINFO[state.win][0];
+  $('winTag').textContent = WINFO[state.win][0] + ' · ' + WINFO[state.win][2];
 }
 
 /* ---- budget bar ---- */
 const BUDGET = [
-  ['capture', 2, '#2B5FA8'], ['AFE', 3, '#2F7D8E'], ['FFT', 2, '#14B8A6'],
-  ['mel', 3, '#7FB77E'], ['DCT', 1, '#C7B65B'], ['recognise', 20, '#F59E0B'],
-  ['synthesis', 15, '#F97316'], ['margin', 14, '#2A3A4E']
+  ['capture','采集', 2, '#2B5FA8'], ['AFE','前端', 3, '#2F7D8E'], ['FFT','变换', 2, '#14B8A6'],
+  ['mel','梅尔', 3, '#7FB77E'], ['DCT','倒谱', 1, '#C7B65B'], ['recognise','识别', 20, '#F59E0B'],
+  ['synthesis','合成', 15, '#F97316'], ['margin','余量', 14, '#2A3A4E']
 ];
 
 function drawBudget(){
   const {ctx,w,h} = fit($('cv-budget'));
-  const g = panel(ctx,w,h,{l:44,r:14,t:26,b:24});
+  const g = panel(ctx,w,h,{l:44,r:14,t:26,b:20});
   const total = 60, pw = w-g.l-g.r, bh = 22, y0 = g.t+14;
   let acc = 0;
-  BUDGET.forEach(([name, ms, col])=>{
+  BUDGET.forEach(([name, zh, ms, col])=>{
     const x = g.l + pw*acc/total, wid = pw*ms/total;
     ctx.fillStyle = col;
     ctx.fillRect(x, y0, Math.max(1,wid-1.5), bh);
-    if (wid > 46) axisText(ctx, name, x+2, y0-9, 'left', '#B7C9DA');
+    if (wid > 46) axisText(ctx, zh, x+2, y0-9, 'left', '#B7C9DA');
     acc += ms;
   });
   /* 31 ms wake-word marker + 60 ms ceiling */
@@ -833,17 +845,21 @@ function drawBudget(){
   ctx.beginPath(); ctx.moveTo(x31, y0-2); ctx.lineTo(x31, y0+bh+2); ctx.stroke();
   axisText(ctx,'31 ms', x31, y0+bh+14, 'center', C.amber);
   axisText(ctx,'0',g.l,y0+bh+14,'center');
-  axisText(ctx,'60 ms ceiling',w-g.r,y0+bh+14,'right');
-  $('budgetLegend').innerHTML = BUDGET.map(([n,m,c])=>
-    `<span><i style="background:${c}"></i>${n} ${m} ms</span>`).join('');
+  axisText(ctx,'60 ms 上限',w-g.r,y0+bh+14,'right');
+  $('budgetLegend').innerHTML = BUDGET.map(([n,zh,m,c])=>
+    `<span><i style="background:${c}"></i>${zh} ${m} ms</span>`).join('');
 }
 
 /* ---- decision readout ---- */
 const COMMANDS = [
-  {id:'turn-left', slot:'left', conf:0.86, say:'“Obstacle 1.5 m ahead on the left — half a step right.”'},
-  {id:'stop', slot:'stop', conf:0.91, say:'“Stop. Step edge 0.9 m ahead.”'},
-  {id:'cross', slot:'straight', conf:0.67, say:'“Say again — I heard a command but the street is loud.”'},
-  {id:'turn-right', slot:'right', conf:0.83, say:'“Path bends right in 3 metres.”'}
+  {id:'turn-left', slot:'left', conf:0.86, say:'“Obstacle 1.5 m ahead on the left — half a step right.”',
+   zh:'“前方 1.5 米左侧有障碍，向右挪半步。”'},
+  {id:'stop', slot:'stop', conf:0.91, say:'“Stop. Step edge 0.9 m ahead.”',
+   zh:'“停一下，前方 0.9 米有台阶边。”'},
+  {id:'cross', slot:'straight', conf:0.67, say:'“Say again — I heard a command but the street is loud.”',
+   zh:'“再说一遍 —— 听到了指令，但街上太吵。”'},
+  {id:'turn-right', slot:'right', conf:0.83, say:'“Path bends right in 3 metres.”',
+   zh:'“前方 3 米路径向右弯。”'}
 ];
 let cmdIdx = 0;
 
@@ -851,7 +867,7 @@ function drawDecision(){
   const c = COMMANDS[cmdIdx];
   $('intent').textContent = c.id;
   $('slot').textContent = c.slot;
-  $('sentence').textContent = c.say;
+  $('sentence').innerHTML = '<span>'+c.say+'</span><span class="zh">'+c.zh+'</span>';
   $('gateTag').textContent = 'conf ' + c.conf.toFixed(2);
   $('barConf').style.width = (c.conf*100).toFixed(0)+'%';
   $('barConf').style.background = c.conf>=0.82 ? C.teal : (c.conf>=0.60 ? C.amber : C.red);
@@ -999,23 +1015,23 @@ function drawScene(){
   });
 
   /* legend */
-  axisText(ctx,'paving mask · 3/3 frames',12,16,'left',C.teal);
+  axisText(ctx,'盲道掩膜 · 连续 3 / 3 帧稳定',12,16,'left',C.teal);
   const off = state.offset, shifting = Math.abs(off) > 25;
-  axisText(ctx,'offset '+(off>0?'+':'')+off+' % · '+(shifting?'shift':(state.dist<1.2?'stop':'on-stripe')),
+  axisText(ctx,'偏移 '+(off>0?'+':'')+off+' % · '+(shifting?'需平移':(state.dist<1.2?'须停止':'居中')),
            w-12,16,'right', shifting?C.amber:(state.dist<1.2?C.red:C.teal));
 }
 
 function getDetections(w,h){
   return [
-    {cls:'chair', conf:0.91, x:w*0.62, y:h*0.52, w:w*0.13, h:h*0.20, bearing:12},
-    {cls:'bollard', conf:0.84, x:w*0.19, y:h*0.60, w:w*0.08, h:h*0.22, bearing:-18},
-    {cls:'bike', conf:0.73, x:w*0.46, y:h*0.72, w:w*0.10, h:h*0.12, bearing:2},
+    {cls:'chair', zh:'椅子', conf:0.91, x:w*0.62, y:h*0.52, w:w*0.13, h:h*0.20, bearing:12},
+    {cls:'bollard', zh:'路桩', conf:0.84, x:w*0.19, y:h*0.60, w:w*0.08, h:h*0.22, bearing:-18},
+    {cls:'bike', zh:'自行车', conf:0.73, x:w*0.46, y:h*0.72, w:w*0.10, h:h*0.12, bearing:2},
   ];
 }
 
 function renderDetTable(){
   $('detTable').innerHTML = getDetections(1,1).map(d=>
-    `<tr><td>${d.cls}</td><td class="num">${d.conf.toFixed(2)}</td><td class="num">${d.bearing>0?'+':''}${d.bearing}°</td></tr>`
+    `<tr><td>${d.cls}<span class="zh-in">${d.zh}</span></td><td class="num">${d.conf.toFixed(2)}</td><td class="num">${d.bearing>0?'+':''}${d.bearing}°</td></tr>`
   ).join('');
 }
 
@@ -1037,10 +1053,10 @@ function drawThumb(){
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, ox, oy, size, size);
   ctx.strokeStyle = '#24384F'; ctx.strokeRect(ox,oy,size,size);
-  axisText(ctx,'input · 64 × 64 luminance → FFT', ox+size+14, oy+12,'left',C.white);
-  axisText(ctx,'windowed (Hann, 2-D)', ox+size+14, oy+30,'left',C.text);
-  axisText(ctx,'log|F|, shifted', ox+size+14, oy+48,'left',C.text);
-  axisText(ctx,'DC at centre', ox+size+14, oy+66,'left',C.text);
+  axisText(ctx,'输入 · 64 × 64 灰度图 → FFT', ox+size+14, oy+12,'left',C.white);
+  axisText(ctx,'二维汉恩窗加权', ox+size+14, oy+30,'left',C.text);
+  axisText(ctx,'log|F|，已移频', ox+size+14, oy+48,'left',C.text);
+  axisText(ctx,'直流在中心', ox+size+14, oy+66,'left',C.text);
 }
 
 function drawOffsetTrack(){
@@ -1073,7 +1089,7 @@ function drawOffsetTrack(){
     i?ctx.lineTo(x,y):ctx.moveTo(x,y);
   });
   ctx.stroke();
-  axisText(ctx,'offset estimate · raw vs EMA (α 0.3) · 12 frames',g.l+2,g.t+2,'left',C.white);
+  axisText(ctx,'偏移估计 · 原始值 vs EMA（α 0.3）· 12 帧',g.l+2,g.t+2,'left',C.white);
   axisText(ctx,'frame',w-g.r,h-7,'right');
 }
 
@@ -1118,7 +1134,7 @@ function drawChain(){
   const bwS = (L - 5*gap)/6;
   const bwV = (L - 2*gap)/3;
 
-  axisText(ctx,'speech lane · 16 kHz · hop 10 ms', padL, y1-16, 'left', C.teal);
+  axisText(ctx,'语音链路 · 16 kHz · 帧移 10 ms', padL, y1-16, 'left', C.teal);
   const lane = [
     ['MEMS mic','16 kHz'],['AFE','300–3400 Hz'],['FFT','N = 512 · 31.25 Hz'],
     ['mel bank','20 channels'],['DCT','c1–c12'],['KWS','conf ≥ 0.82']
@@ -1129,7 +1145,7 @@ function drawChain(){
     if (i) arrow(ctx, x-gap+1, y1+bh/2, x-3, y1+bh/2);
   });
 
-  axisText(ctx,'vision lane · 30 fps target', padL, y2-16, 'left', C.orange);
+  axisText(ctx,'视觉链路 · 目标 30 fps', padL, y2-16, 'left', C.orange);
   const v = [
     ['camera','640 × 480 · MIPI'],['YOLO11 × 2 heads','paving + obstacles'],
     ['NMS → geometry','IoU 0.45 · offset · risk']
@@ -1145,25 +1161,33 @@ function drawChain(){
   box(ctx, fx, fy, 100, 92, 'FUSION', 'A / B / C', C.amber);
   box(ctx, fx+116, fy+24, 100, 44, 'TTS', 'PCM5102', C.teal);
   arrow(ctx, fx+100, fy+46, fx+114, fy+46);
-  axisText(ctx,'only one voice out', fx+116, fy+82, 'left', C.text);
+  axisText(ctx,'只允许一路发声', fx+116, fy+82, 'left', C.text);
 
   /* lane arrows into fusion */
   arrow(ctx, padL + L - 2, y1+bh/2, fx-3, fy+26, 'rgba(20,184,166,.55)');
   arrow(ctx, padL + L - 2, y2+bh/2, fx-3, fy+66, 'rgba(249,115,22,.55)');
 
-  axisText(ctx,'two lanes meet in one rule → one sentence', w-padL, h-12, 'right', C.text);
+  axisText(ctx,'两条链路汇入一条规则 → 输出一句话', w-padL, h-12, 'right', C.text);
 }
 
 function drawFusion(){
   const off = state.offset, dist = state.dist;
-  let lvl='A', sentence='“Path clear for '+dist.toFixed(1)+' m — keep straight.”', prio='A (base)';
-  if (dist < 1.2){ lvl='C'; prio='C &gt; B &gt; A'; sentence='“Stop. Obstacle '+dist.toFixed(1)+' m ahead.”'; }
-  else if (Math.abs(off) > 25){ lvl='B'; prio='B &gt; A'; sentence='“Path drifts '+(off>0?'right':'left')+' — half a step '+(off>0?'left':'right')+', back onto the stripe.”'; }
-  $('lvlTag').textContent = lvl + ' · ' + (lvl==='A'?'straight':lvl==='B'?'shift':'stop');
+  let lvl='A', prio='A（基准）', en='“Path clear for '+dist.toFixed(1)+' m — keep straight.”',
+      zh='“前方 '+dist.toFixed(1)+' 米通畅，保持直行。”';
+  if (dist < 1.2){
+    lvl='C'; prio='C > B > A';
+    en='“Stop. Obstacle '+dist.toFixed(1)+' m ahead.”';
+    zh='“停止。前方 '+dist.toFixed(1)+' 米有障碍。”';
+  } else if (Math.abs(off) > 25){
+    lvl='B'; prio='B > A';
+    en='“Path drifts '+(off>0?'right':'left')+' — half a step '+(off>0?'left':'right')+', back onto the stripe.”';
+    zh='“路径偏'+(off>0?'右':'左')+'，向'+(off>0?'左':'右')+'挪半步，回到盲道。”';
+  }
+  $('lvlTag').textContent = lvl + ' · ' + (lvl==='A'?'直行':lvl==='B'?'平移':'停止');
   $('lvl').textContent = lvl;
   $('prio').textContent = prio;
-  $('visionSentence').textContent = sentence;
-  $('kvOffset').textContent = (off>0?'+':'') + off + ' % ' + (off>0?'right':'left');
+  $('visionSentence').innerHTML = '<span>'+en+'</span><span class="zh">'+zh+'</span>';
+  $('kvOffset').textContent = (off>0?'+':'') + off + ' % ' + (off>0?'右偏':'左偏');
   $('v-off').textContent = off + ' %';
   $('v-dist').textContent = dist.toFixed(1) + ' m';
 }
@@ -1209,7 +1233,7 @@ function bind(){
 
   $('sel-win').addEventListener('change', e=>{
     state.win = e.target.value;
-    $('v-win').textContent = WINFO[state.win][0];
+    $('v-win').textContent = WINFO[state.win][2];
     document.querySelectorAll('#winChips .chip').forEach(c=>
       c.setAttribute('aria-pressed', c.dataset.win===state.win ? 'true':'false'));
     COMPUTE_AND_WIN();
@@ -1225,7 +1249,7 @@ function bind(){
     c.addEventListener('click', ()=>{
       state.win = c.dataset.win;
       $('sel-win').value = state.win;
-      $('v-win').textContent = WINFO[state.win][0];
+      $('v-win').textContent = WINFO[state.win][2];
       document.querySelectorAll('#winChips .chip').forEach(x=>
         x.setAttribute('aria-pressed', x.dataset.win===state.win ? 'true':'false'));
       COMPUTE_AND_WIN();

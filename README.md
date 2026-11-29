@@ -4,6 +4,10 @@ An interactive, single-file web console for the signal chain of a **Fourier-anal
 
 **Live page:** https://Skaiie.github.io/nav-aid-signal-console/
 
+## 中文说明
+
+面向导盲辅助系统的信号链路交互页：三个标签页分别演示语音帧分析（波形 / 幅值谱 / 相位谱、四种窗的主瓣与旁瓣、20 组梅尔滤波器、13 维倒谱、60 ms 预算）与视觉链路（盲道分割、障碍检测、二维 FFT、A/B/C 三档融合）；页面为中英双语，全部曲线由浏览器内的 FFT / 谐振器模型 / DCT 实时计算。
+
 ## What is inside
 
 | Tab | Content |
