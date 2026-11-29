@@ -2,7 +2,7 @@
 
 An interactive, single-file web console for the signal chain of a **Fourier-analysis-based multimodal navigation aid** (ESP32-P4 host + K230 vision module).
 
-**Live page:** https://sun11111943.github.io/nav-aid-signal-console/
+**Live page:** https://Skaiie.github.io/nav-aid-signal-console/
 
 ## What is inside
 
